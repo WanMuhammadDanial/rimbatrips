@@ -133,6 +133,7 @@ export class RimbaStack extends cdk.Stack {
       destinationBucket: bucket, distribution: cdn, distributionPaths: ['/index.html', '/config.json'], memoryLimit: 256,
       cacheControl: [CacheControl.maxAge(cdk.Duration.minutes(5))],
       logGroup: new LogGroup(this, 'UploadLogs', { retention: s.logDays, removalPolicy: cdk.RemovalPolicy.DESTROY }),
+      prune: false,   // a tab opened before the deploy may still ask for yesterday's files
       sources: [existsSync(built + '/index.html') ? Source.asset(built, { exclude: ['config.json'] }) : placeholder,
         Source.jsonData('config.json', { stage: s.stage, api: api.apiEndpoint, login: {
           authority: `https://cognito-idp.${region}.amazonaws.com/${users.userPoolId}`, clientId: client.userPoolClientId, domain: domain.baseUrl() } })],

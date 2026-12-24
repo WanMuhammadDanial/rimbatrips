@@ -13,9 +13,12 @@
     "test:infra": "vitest run --project infra",
     "local": "tsx tools/local-server.ts",
     "synth": "cdk synth --quiet",
-    "check": "npm run typecheck && npm test"
+    "check": "npm run typecheck && npm test",
+    "build:web": "npm --prefix web ci && npm --prefix web run build",
+    "test:e2e": "playwright test -c tools/e2e"
   },
   "devDependencies": {
+    "@playwright/test": "^1.66.1",
     "@types/aws-lambda": "^8.10.166",
     "@types/node": "^24.19.5",
     "aws-cdk": "^2.1152.0",

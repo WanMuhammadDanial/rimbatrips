@@ -9,3 +9,4 @@ obj/
 .env
 .DS_Store
 web/public/config.json
+test-results/
