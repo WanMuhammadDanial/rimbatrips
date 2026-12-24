@@ -1,5 +1,5 @@
 # Built on your machine's own processor type, published for the one we run on.
-FROM --platform=$BUILDPLATFORM mcr.microsoft.com/dotnet/sdk:10.0 AS build
+FROM --platform=$BUILDPLATFORM mcr.microsoft.com/dotnet/sdk:11.0 AS build
 WORKDIR /src
 COPY quotes.csproj .
 RUN dotnet restore
