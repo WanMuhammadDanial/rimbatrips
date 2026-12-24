@@ -16,3 +16,7 @@
 2. Game days 1, 3 and 6 with a stopwatch.
 3. A PostgreSQL database for `legacy/quotes`, with migrations and tests.
 4. A page for guides (who is on this departure), with a Cognito group. The index `listing` already answers that question.
+
+**Found by the final clean-folder test**
+- "Never sells more seats" failed once. Cause: moto, the pretend AWS, runs transactions without a lock. `tools/moto_local.py` adds it. Afterwards 120 rounds of 16 buyers for 3 seats were all correct, and removing the seat condition from the code makes the test fail, as it should.
+- So start the pretend AWS through `tools/moto_local.py` (the scripts do), never with plain `moto_server`.

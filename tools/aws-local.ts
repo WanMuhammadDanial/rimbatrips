@@ -3,6 +3,7 @@
  * otherwise starts moto (pip install 'moto[server]'). Never talks to the real AWS.
  */
 import { spawn, type ChildProcess } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 import { CreateTableCommand, DeleteTableCommand, DynamoDBClient } from '@aws-sdk/client-dynamodb';
 import { seedItems } from './seed-data.ts';
 import { DynamoDBDocumentClient, PutCommand } from '@aws-sdk/lib-dynamodb';
@@ -20,8 +21,9 @@ export function useLocalAws(endpoint = process.env.AWS_ENDPOINT_URL ?? `http://1
 export async function startLocalAws() {
   const given = process.env.AWS_ENDPOINT_URL, endpoint = useLocalAws();
   if (!given) {
-    moto = spawn('moto_server', ['-p', String(PORT)], { stdio: 'ignore' });
-    moto.on('error', () => console.error("Could not start moto_server. Run: pip install 'moto[server]' (or set AWS_ENDPOINT_URL)"));
+    moto = spawn(process.env.PYTHON ?? (process.platform === 'win32' ? 'python' : 'python3'), [fileURLToPath(new URL('moto_local.py', import.meta.url)), '-p', String(PORT)], { stdio: ['ignore', 'ignore', 'pipe'] });
+    moto.on('error', () => console.error('Python 3 was not found. Install it, or set PYTHON to its path, or set AWS_ENDPOINT_URL.'));
+    moto.stderr!.on('data', (d: Buffer) => { if (/missing|Traceback|in use/.test(String(d))) console.error(String(d)); });
   }
   for (let i = 0; i < 80; i++) {
     try { await fetch(endpoint); return endpoint; } catch { await new Promise((r) => setTimeout(r, 250)); }

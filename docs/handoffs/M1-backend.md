@@ -12,7 +12,7 @@
 - Worker job states (SENDING, DONE) close the crash gap that lab 7 mentions.
 
 **Know before you change things**
-- Tests need Python with `pip install 'moto[server]'`, or `AWS_ENDPOINT_URL` pointing to DynamoDB Local. They refuse any non-local address.
+- Tests need Python with `pip install 'moto[server]'` (started through `tools/moto_local.py`), or `AWS_ENDPOINT_URL` pointing to DynamoDB Local. They refuse any non-local address.
 - The customer id only ever comes from the token (`userId()`). Never accept it from the request.
 - Table shape is written twice: `tools/aws-local.ts` and, from milestone 2, `infra/lib`. A test must compare them.
 

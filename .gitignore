@@ -3,10 +3,11 @@ dist/
 cdk.out/
 coverage/
 .angular/
-bin/Debug/
 obj/
 *.log
 .env
 .DS_Store
 web/public/config.json
 test-results/
+legacy/**/bin/
+legacy/**/obj/
