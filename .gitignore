@@ -1,13 +1,37 @@
+# Dependencies
 node_modules/
+.venv/
+__pycache__/
+*.pyc
+
+# Build output
 dist/
 cdk.out/
-coverage/
 .angular/
-obj/
-*.log
-.env
-.DS_Store
-web/public/config.json
-test-results/
+*.tsbuildinfo
 legacy/**/bin/
 legacy/**/obj/
+
+# Test output
+coverage/
+test-results/
+playwright-report/
+blob-report/
+
+# Secrets and local settings: never commit these
+.env
+.env.*
+!.env.example
+*.pem
+web/public/config.json
+
+# Logs and packages
+*.log
+*.zip
+
+# Editors and operating systems
+.idea/
+.vs/
+.DS_Store
+Thumbs.db
+desktop.ini
