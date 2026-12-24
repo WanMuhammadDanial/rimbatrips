@@ -18,5 +18,5 @@
 4. A page for guides (who is on this departure), with a Cognito group. The index `listing` already answers that question.
 
 **Found by the final clean-folder test**
-- "Never sells more seats" failed once. Cause: moto, the pretend AWS, runs transactions without a lock. `tools/moto_local.py` adds it. Afterwards 120 rounds of 16 buyers for 3 seats were all correct, and removing the seat condition from the code makes the test fail, as it should.
+- "Never sells more seats" failed once. Reproduced under heavy CPU load: 2 of 40 runs sold 4 of 3 seats while the counter still ended at 0. Every sale subtracts a seat, so the pretend AWS (moto) must have undone one. Its transactions copy the table and put the copy back on failure, without a lock. `tools/moto_local.py` adds the lock: 0 failures in 80 runs under the same load. Removing the seat condition from our code still makes the test fail, as it should.
 - So start the pretend AWS through `tools/moto_local.py` (the scripts do), never with plain `moto_server`.
