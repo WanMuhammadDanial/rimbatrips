@@ -1,0 +1,11 @@
+node_modules/
+dist/
+cdk.out/
+coverage/
+.angular/
+bin/Debug/
+obj/
+*.log
+.env
+.DS_Store
+web/public/config.json

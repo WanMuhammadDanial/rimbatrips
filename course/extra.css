@@ -1,0 +1,45 @@
+/* ===== AWS course additions: plan, labs, costs ===== */
+#doc{display:none;overflow:auto;flex:1;min-height:0;font:15px/1.6 var(--sans)}
+.app.doc-mode{grid-template-columns:var(--sidebar-w) 1fr 0}
+.app.doc-mode #doc{display:block} .app.doc-mode .stage-wrap,.app.doc-mode .stepper,.app.doc-mode aside.panel,.app.doc-mode .lesson-head,.app.doc-mode #exList{display:none!important}
+.doc{max-width:900px;margin:0 auto;padding:10px 6px 60px}
+.doc h1{font:700 32px/1.12 var(--font);letter-spacing:-.02em;margin:4px 0 10px;text-wrap:balance} .doc h2{font:700 20px/1.25 var(--font);margin:38px 0 10px;letter-spacing:-.01em} .doc h3{font:700 15.5px/1.35 var(--font);margin:0 0 6px}
+.doc p{margin:0 0 12px;max-width:70ch} .doc a{color:inherit;text-underline-offset:3px} .doc .lead{font-size:17px;color:var(--ink-2)} .doc .muted{color:var(--muted)}
+.doc .btn{display:inline-flex;text-decoration:none;font-family:var(--font);min-height:44px} .row{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.k{display:inline-flex;align-items:center;gap:5px;font:600 12px/1.3 var(--font);padding:4px 9px;border-radius:99px;border:1.5px solid;white-space:nowrap}
+.k-free{background:var(--good-wash);border-color:var(--good);color:var(--ink)} .k-credit{background:var(--warn-wash);border-color:var(--warn);color:var(--ink)} .k-paid{background:var(--bad-wash);border-color:var(--bad);color:var(--ink)}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-block:1.5px solid var(--edge);margin:20px 0}
+.facts div{padding:12px 14px 12px 0} .facts b{display:block;font:700 24px/1.1 var(--font)} .facts span{font-size:13px;color:var(--muted)}
+/* picture of the finished system */
+.sys{border:var(--outline);border-radius:var(--r-lg);background:var(--surface-2);padding:14px;margin:14px 0 8px;font-family:var(--font)}
+.sys .lay{display:flex;gap:10px;justify-content:center;flex-wrap:wrap} .sys .dn{text-align:center;color:var(--faint);line-height:1.1;margin:5px 0;font-size:15px}
+.sys a{display:flex;flex-direction:column;align-items:center;text-decoration:none;color:var(--ink);border:1.5px solid var(--edge);border-radius:10px;padding:8px 12px;font-size:13px;font-weight:600;line-height:1.3;box-shadow:var(--pop-shadow);text-align:center;transition:transform .15s} .sys a:hover{transform:translateY(-2px)}
+.sys a small{font-weight:500;font-size:11.5px;color:var(--ink-2)} .sys .free{background:var(--good-wash)} .sys .credit{background:var(--warn-wash)} .sys .paid{background:var(--bad-wash)}
+.sys .vpc{border:2px dashed var(--faint);border-radius:12px;padding:10px;flex:1 1 260px} .sys .cap{font-size:12px;color:var(--muted);text-align:center;margin-bottom:8px} .sys .two{display:flex;gap:12px;flex-wrap:wrap} .sys .base{border-top:1.5px solid var(--line);margin-top:12px;padding-top:12px}
+/* roadmap */
+.phase{margin:26px 0 0} .phase>header{display:flex;justify-content:space-between;gap:12px;align-items:baseline;border-bottom:1.5px solid var(--edge);padding-bottom:6px} .phase>header h3{font-size:17px;margin:0} .phase>header span{font-size:13px;color:var(--muted);white-space:nowrap} .phase>p{margin:8px 0 4px;color:var(--ink-2)}
+.unit{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:4px 14px;padding:14px 0;border-bottom:1px solid var(--line);align-items:center} .unit .wk{font:600 12.5px/1.3 var(--font);color:var(--muted)} .unit h3{margin:0} .unit p{margin:2px 0 6px;font-size:14px;color:var(--muted)} .unit .go{display:flex;gap:8px} .unit .go .btn{padding:8px 12px;font-size:13px}
+/* clock */
+.clock{display:flex;border:var(--outline);border-radius:10px;overflow:hidden;font:600 12.5px/1.3 var(--font);margin:12px 0 6px} .clock div{padding:12px 10px;min-width:0} .clock small{display:block;font-weight:500;color:var(--ink-2);font-size:12px}
+/* lab */
+.story{border:var(--outline);border-radius:var(--r-lg);background:var(--on-wash);padding:16px 18px;margin:16px 0} .story p:last-child{margin:0} .lbl{font:700 13px/1.3 var(--font);margin:0 0 5px}
+.lab-step{border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface);padding:16px 18px;margin:14px 0} .lab-step.is-done{border-color:var(--good)}
+.lab-step>header{display:flex;gap:12px;align-items:flex-start;margin-bottom:8px} .lab-step>header h3{flex:1;font-size:16.5px;padding-top:4px;margin:0} .num{flex:none;width:32px;height:32px;border-radius:9px;border:var(--outline);display:grid;place-items:center;font:700 14px var(--font);background:var(--surface-2)} .is-done .num{background:var(--good);color:var(--surface);border-color:var(--good)}
+.tick{display:inline-flex;align-items:center;gap:8px;min-height:44px;font:600 13.5px var(--font);cursor:pointer} .tick input{width:20px;height:20px;accent-color:var(--good)}
+.cmd{position:relative;margin:6px 0 12px} .cmd pre{margin:0;padding:42px 14px 14px;background:#24221f;color:#ebe5d9;border-radius:var(--r-md);font:12.5px/1.6 var(--mono);overflow-x:auto;tab-size:2} .cmd pre code{all:unset;white-space:pre} .cmd .c{color:#a9c98d}
+.cmd button{position:absolute;top:0;right:4px;min-height:40px;padding:0 12px;border:0;background:none;color:#ebe5d9;font:600 12.5px var(--font);text-decoration:underline;text-underline-offset:3px}
+.why,.see{display:grid;grid-template-columns:128px minmax(0,1fr);gap:10px;margin:8px 0} .why b,.see b{font:700 13px/1.75 var(--font)} .why p,.see p{margin:0}
+.paidbox{border:2px solid var(--bad);border-radius:var(--r-md);overflow:hidden;margin:4px 0 14px;background:var(--bad-wash)} .paidbox>h4{margin:0;padding:9px 14px;font:700 14px/1.35 var(--font);color:#fff;background:repeating-linear-gradient(-45deg,#a82c20 0 12px,#962519 12px 24px)} .paidbox dl{margin:0;padding:10px 14px;display:grid;grid-template-columns:104px minmax(0,1fr);gap:7px 10px} .paidbox dt{font:700 13px/1.75 var(--font)} .paidbox dd{margin:0}
+.clean{border:2px solid var(--edge);border-radius:var(--r-lg);padding:16px 18px;margin:26px 0} .doc ul{padding-left:20px;margin:0 0 12px} .doc li{margin:5px 0}
+.doc table{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0 16px} .doc th{text-align:left;font:700 13px var(--font);border-bottom:1.5px solid var(--edge);padding:8px 10px 8px 0;vertical-align:bottom} .doc td{border-bottom:1px solid var(--line);padding:9px 10px 9px 0;vertical-align:top} .doc td:first-child{font-weight:600}
+.side a.sub{padding:4px 10px 6px 33px;font-size:12px;color:var(--muted)} .side a.sub.is-done::after{content:"✓";color:var(--good);margin-left:auto;font-weight:700} .side .side__group{margin-bottom:14px}
+.doc :focus-visible,.tab:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@media (max-width:1080px){
+  #doc{overflow:visible;padding:0 14px;order:2} .logo{display:none} header.top{padding:0 8px;gap:6px} .tabs{margin:0;flex:1;overflow-x:auto;gap:2px;scrollbar-width:none} .tabs .tab{padding:10px 6px;font-size:12px;white-space:nowrap} .tabs .tab span{display:inline} .tabs .tab .ti{display:none} .top .spacer{display:none} .icon-btn{flex:none;width:32px} header.top .tabs{justify-content:space-between;gap:0;padding:0 2px 3px 0}
+  .cmd pre{font-size:12px} .doc h1{font-size:27px}
+}
+@media (max-width:620px){
+  .facts{grid-template-columns:repeat(2,minmax(0,1fr))} .unit{grid-template-columns:minmax(0,1fr)} .unit .go .btn{flex:1}
+  .why,.see,.paidbox dl{grid-template-columns:minmax(0,1fr);gap:1px} .paidbox dd{margin-bottom:8px} .lab-step,.story,.clean{padding:14px}
+  .doc table thead{display:none} .doc tr{display:block;border-bottom:1px solid var(--line);padding:10px 0} .doc td{display:block;border:0;padding:2px 0} .doc td[data-l]:not(:first-child)::before{content:attr(data-l) ": ";font-weight:600;color:var(--muted)}
+}
