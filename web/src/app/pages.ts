@@ -10,7 +10,7 @@ import { Auth, safePath } from './auth';
   template: `
     <section class="hero">
       <svg viewBox="0 0 1200 320" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-        <circle cx="640" cy="150" r="60" class="sun"/><path class="m1" d="M0 320V230l150-60 130 40 180-130 70 25 60-45 75 40 60-20 170 130 150-50 155 60v100z"/>
+        <circle cx="905" cy="95" r="46" class="sun"/><path class="m1" d="M0 320V230l150-60 130 40 180-130 70 25 60-45 75 40 60-20 170 130 150-50 155 60v100z"/>
         <path class="m2" d="M0 320v-40l210-55 190 45 230-60 260 70 310-50v90z"/></svg>
       <div><h1>Small groups, big mountains</h1><p>Climb, dive and drift through Sabah with local guides.</p></div>
     </section>

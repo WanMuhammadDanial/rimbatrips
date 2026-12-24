@@ -1,0 +1,29 @@
+name: deploy one stage
+on:
+  workflow_call:
+    inputs:
+      environment: { type: string, required: true }
+      stack: { type: string, required: true }
+permissions: { contents: read, id-token: write }
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    # In GitHub: Settings, Environments, "production", add yourself as required reviewer.
+    environment: ${{ inputs.environment }}
+    env:
+      STACK: ${{ inputs.stack }}
+      OPS_EMAIL: ${{ secrets.OPS_EMAIL }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24, cache: npm, cache-dependency-path: "**/package-lock.json" }
+      - run: npm ci
+      - run: npm run build:web
+      - uses: aws-actions/configure-aws-credentials@v6
+        with:
+          role-to-assume: arn:aws:iam::${{ vars.AWS_ACCOUNT_ID }}:role/rimba-deploy-${{ inputs.environment }}
+          aws-region: ${{ vars.AWS_REGION }}
+      - run: npx cdk diff "$STACK"
+      - run: npx cdk deploy "$STACK" --require-approval never
+      - run: npx tsx tools/smoke.ts "$STACK"

@@ -15,7 +15,8 @@
     "synth": "cdk synth --quiet",
     "check": "npm run typecheck && npm test",
     "build:web": "npm --prefix web ci && npm --prefix web run build",
-    "test:e2e": "playwright test -c tools/e2e"
+    "test:e2e": "playwright test -c tools/e2e",
+    "test:dotnet": "node --test legacy/quotes/quotes.test.mjs"
   },
   "devDependencies": {
     "@playwright/test": "^1.66.1",

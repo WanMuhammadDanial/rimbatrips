@@ -11,6 +11,6 @@ To continue with Claude in a new chat, attach this zip and write: *"Read HANDOFF
 | 1 Backend | done |
 | 2 Infrastructure | done |
 | 3 Angular site | done |
-| 4 .NET + network | next |
-| 5 Pipeline + operations | open |
-| 6 Course site | open |
+| 4 .NET + network | done |
+| 5 Pipeline + operations | done |
+| 6 Course site | next |
