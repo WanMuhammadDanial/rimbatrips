@@ -64,7 +64,10 @@ npx cdk synth Rimba-dev | head -40`, why:'Look at `grantReadWriteData`: one line
    { t:'Read the plan, then deploy', cmd:R`npx cdk bootstrap          # once per account and Region
 npx cdk diff Rimba-dev
 npx cdk deploy Rimba-dev`, why:'`diff` is the habit that saves careers. Look for the word **replace**: on a database it means "delete and create an empty one".', see:'The new URL. It answers `400 user is required` until you add the login.' },
-   { t:'Let GitHub in without a key', cmd:R`export GH=your-name/rimba-infra
+   { t:'Let GitHub in without a key', cmd:R`# Create the repository on GitHub first. New repositories identify themselves with numbers.
+export REPO=your-name/rimba-infra
+export GH=$(curl -s https://api.github.com/repos/$REPO | node -e 'const r=JSON.parse(require("fs").readFileSync(0));console.log(r.owner.login+"@"+r.owner.id+"/"+r.name+"@"+r.id)')
+echo $GH          # like your-name@1234/rimba-infra@5678. Private repository? Use: gh api repos/$REPO
 aws iam create-open-id-connect-provider --url https://token.actions.githubusercontent.com --client-id-list sts.amazonaws.com
 cat > gh-trust.json <<EOT
 { "Version":"2012-10-17","Statement":[{ "Effect":"Allow",
@@ -78,7 +81,7 @@ aws iam create-role --role-name rimba-deploy --assume-role-policy-document file:
 cat > gh-policy.json <<EOT
 { "Version":"2012-10-17","Statement":[{"Effect":"Allow","Action":"sts:AssumeRole","Resource":"arn:aws:iam::$ACCOUNT:role/cdk-*"}] }
 EOT
-aws iam put-role-policy --role-name rimba-deploy --policy-name cdk --policy-document file://gh-policy.json`, why:'GitHub proves "I am the main branch of this repo" and receives credentials that expire within the hour. The `sub` line is the lock: forget it and **any repository on GitHub** could ask for your role.', see:'A provider ARN and a role ARN.' },
+aws iam put-role-policy --role-name rimba-deploy --policy-name cdk --policy-document file://gh-policy.json`, why:'GitHub proves "I am the main branch of this repo" and receives credentials that expire within the hour. The `sub` line is the lock: forget it and **any repository on GitHub** could ask for your role. Repositories created after **15 July 2026** use the form with numbers; many older guides show names only, and AWS then answers "Not authorized to perform sts:AssumeRoleWithWebIdentity". For an older repository use `your-name/rimba-infra`.', see:'A provider ARN and a role ARN.' },
    { t:'Write the pipeline', cmd:R`mkdir -p .github/workflows && cat > .github/workflows/deploy.yml <<EOT
 name: deploy
 on: { push: { branches: [main] } }
@@ -87,19 +90,19 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with: { node-version: 24, cache: npm }
       - run: npm ci
       - run: npx cdk synth --quiet
-      - uses: aws-actions/configure-aws-credentials@v4
+      - uses: aws-actions/configure-aws-credentials@v6
         with:
           role-to-assume: arn:aws:iam::$ACCOUNT:role/rimba-deploy
           aws-region: $AWS_REGION
       - run: npx cdk deploy Rimba-dev --require-approval never
 EOT
 git add -A && git commit -m "Deploy from main"`, why:'Create the repository on GitHub and push. From now on **merging is deploying**, and every change has an author, a review and a way back. Newer versions of these actions may exist: check their pages.', see:'A green run in the Actions tab.' },
-   { t:'Add production with a human gate', why:'In GitHub, create an **environment** named `production` with a required reviewer. Copy the job, add `environment: production` and `needs: deploy`, and deploy `Rimba-prod`. The token\'s `sub` then becomes `repo:you/rimba-infra:environment:production`, so give production **its own role** with that line in the trust policy. Required reviewers are free on public repositories; private ones may need a paid GitHub plan.', see:'The run waits for your click before production changes.' },
+   { t:'Add production with a human gate', why:'In GitHub, create an **environment** named `production` with a required reviewer. Copy the job, add `environment: production` and `needs: deploy`, and deploy `Rimba-prod`. The token\'s `sub` then ends in `:environment:production` instead of `:ref:refs/heads/main`, so give production **its own role** with that line in the trust policy. Required reviewers are free on public repositories; private ones may need a paid GitHub plan.', see:'The run waits for your click before production changes.' },
   ],
   cleanup:{ text:'Test stacks are cheap to rebuild, so destroy them. That is the point.', cmd:R`npx cdk destroy Rimba-dev` },
   work:['Most infrastructure pull requests are reviewed by reading the **diff**. Offer to review them: it is the quickest way to learn a company\'s system.','When reality and code differ ("drift"), somebody clicked in the console. Bring it back into code.'],
@@ -151,7 +154,7 @@ aws ssm get-parameter --name /rimba/dev/payment-key --with-decryption --query Pa
   steps:[
    { t:'Draw the accounts, but do not create them', why:'Enterprises give every environment its own AWS account, so a mistake in dev cannot touch prod. Draw: management, security and logs, shared, dev, prod. **Do not turn on AWS Organizations in this account:** AWS says that joining an organisation or setting up Control Tower ends your free-credit benefits. Learn it on paper until you are on a paid plan.', see:'One page with five boxes and one sentence each on why it is separate.' },
    { t:'Agree on the two disaster numbers', why:'**RPO**: how much data may we lose? **RTO**: how long may we be down? Backups give hours. A standby in a second zone gives a minute or two. A second Region gives minutes, for close to double the price. The business picks; you explain the bill.', see:'Two numbers for bookings and two for the catalogue. They should differ.' },
-   { t:'Rebuild everything from an empty account', cmd:R`git clone https://github.com/$GH rebuilt && cd rebuilt && npm ci
+   { t:'Rebuild everything from an empty account', cmd:R`git clone https://github.com/$REPO rebuilt && cd rebuilt && npm ci
 time npx cdk deploy Rimba-dev --require-approval never`, why:'If this works, you own the system. If it does not, you have found what lives only in the console. The measured time **is** your honest RTO for losing an environment.', see:'A working site and a number to put in your answer.' },
    { t:'Hold a game day', why:'Pick three and write down what you expected and what happened: remove a permission from the API role; send 50 broken messages to the queue; set the function\'s concurrency to 0; deploy broken code; delete the dev table and restore the data.', see:'At least one surprise. Fix it in code, not in the console.' },
    { t:'Review it as an architect would', why:'Open the free **Well-Architected Tool** in the console and answer the six areas: operations, security, reliability, performance, cost, sustainability. Then write three short **decision records**: why DynamoDB for bookings, why Lambda instead of containers, why one Region.', see:'A list of risks, sorted. A senior engineer knows the gaps in their own system.' },

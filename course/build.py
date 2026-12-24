@@ -1,5 +1,4 @@
-import glob
-t=open(glob.glob('/root/.claude/skills/synced/*/visual-explainer/assets/template.html')[0]).read()
+t=open('engine-template.html').read()
 R=lambda f:open(f).read()
 def r(a,b):
     global t
@@ -28,5 +27,5 @@ r("  const m=location.hash.match(/^#\\/(learn|practice)","""  const v=location.h
   docMode(false);
   const m=location.hash.match(/^#\\/(learn|practice)""")
 r("t.onclick=()=>location.hash= t.dataset.tab==='practice'?'#/practice':(","t.onclick=()=>location.hash= t.dataset.tab!=='learn'?'#/'+t.dataset.tab:(")
-t+="<!-- LABS: window.MODULES -->\n<script>\n"+R('labs1.js')+R('labs2.js')+R('labs3.js')+"</script>\n<!-- COURSE DATA: lessons and practice, see references/lesson-schema.md of the skill -->\n<script>\n"+R('lessons.js')+R('lessons2.js')+"</script>\n</body>\n</html>\n"
+t+="<!-- LABS: window.MODULES -->\n<script>\n"+R('labs1.js')+R('labs2.js')+R('labs3.js')+R('project.js')+"</script>\n<!-- COURSE DATA: lessons and practice, see references/lesson-schema.md of the skill -->\n<script>\n"+R('lessons.js')+R('lessons2.js')+"</script>\n</body>\n</html>\n"
 open('index.html','w').write(t); print(len(t))
