@@ -9,8 +9,8 @@ To continue with Claude in a new chat, attach this zip and write: *"Read HANDOFF
 | Milestone | State |
 |---|---|
 | 1 Backend | done |
-| 2 Infrastructure | next |
-| 3 Angular site | open |
+| 2 Infrastructure | done |
+| 3 Angular site | next |
 | 4 .NET + network | open |
 | 5 Pipeline + operations | open |
 | 6 Course site | open |
